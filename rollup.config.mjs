@@ -28,7 +28,7 @@ const isProd = process.env.NODE_ENV === 'prod';
 // by everything a person or a script can see: both filenames here, and both custom
 // element names (rewritten by the `replace` plugin below).
 const suffix = isProd ? '' : '-dev';
-const cardFile = `calendar-card-pro${suffix}.js`;
+const cardFile = `calendar-card-pro-plus${suffix}.js`;
 const editorFile = `editor${suffix}.js`;
 // The third bundle, loaded only by a card with a to-do list (`src/todos/index.ts`).
 const todosFile = `todos${suffix}.js`;
@@ -38,7 +38,7 @@ const languagePrefix = `editor${suffix}-`;
 // Each card language but English ships as a file of its own beside the card,
 // `calendar-card-pro-de.js` and so on, holding the card's and the to-do strings
 // (`emitCardLanguages`); the card builds their URLs from this prefix.
-const cardLanguagePrefix = `calendar-card-pro${suffix}-`;
+const cardLanguagePrefix = `calendar-card-pro-plus${suffix}-`;
 
 /**
  * The language files this build emits, the editor's and the card's, read from the translations
@@ -627,7 +627,7 @@ export function createBuildPlugins({ compactPayloads = true, editor = false, tod
       'CURRENT_LOG_LEVEL: 2': `CURRENT_LOG_LEVEL: ${isProd ? 0 : 2}`,
       'CURRENT_LOG_LEVEL: 3': `CURRENT_LOG_LEVEL: ${isProd ? 0 : 3}`,
       // Remove -dev suffix from component name in production
-      'calendar-card-pro-dev': isProd ? 'calendar-card-pro' : 'calendar-card-pro-dev',
+      'calendar-card-pro-dev': isProd ? 'calendar-card-pro-plus' : 'calendar-card-pro-plus-dev',
       // And from the editor filename the card builds a URL from — same mechanism, same
       // reason. `src/utils/editor-url.ts` names the dev file; production must name the
       // production one. A mismatch here is a dead editor and nothing else: it typechecks,

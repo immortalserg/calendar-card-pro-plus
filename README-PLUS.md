@@ -1,0 +1,29 @@
+# Calendar Card Pro Plus
+
+An independent MIT-licensed fork of [Calendar Card Pro](https://github.com/alexpfau/calendar-card-pro). Install as a Dashboard repository in HACS. Its registered card type is `custom:calendar-card-pro-plus`; the original can remain installed.
+
+## Example
+
+```yaml
+type: custom:calendar-card-pro-plus
+language: ru
+entities:
+  - entity: calendar.waste_collection_schedule_luxembourg
+    event_preset: waste_lu
+    preset_colors: true
+    preset_icons: true
+    preset_translate: true
+  - entity: calendar.holidays_luxembourg
+    event_preset: holidays_lu
+    preset_icons: true
+  - entity: calendar.personal
+show_single_allday_time: false
+show_multiday_allday_time: false
+allday_badge: off
+```
+
+Per-calendar presets: `waste_lu`, `holidays_lu`, `holidays_fr`, `holidays_de`, `holidays_ru`, `birthdays`, or no preset (default). The example entity IDs are placeholders. Presets recognize known event names; unmatched events keep the original title and styling. Colors, icons and translation are independently optional and enabled by default when a preset is selected. Event data in Home Assistant is not changed. Preset labels are available in English, French, German, Luxembourgish, Russian, Ukrainian, Portuguese, Italian and Spanish.
+
+The existing single-day and multi-day all-day time switches hide those time rows; disable the all-day badge too if no all-day label is wanted. Timed event times remain visible.
+
+Luxembourgish card and to-do strings are added. The new editor controls are localized in the nine languages; other editor keys retain upstream translations or English fallback.

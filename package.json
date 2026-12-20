@@ -1,8 +1,8 @@
 {
-  "name": "calendar-card-pro",
-  "version": "7.1.0",
+  "name": "calendar-card-pro-plus",
+  "version": "7.1.1",
   "description": "Custom Home Assistant calendar card",
-  "main": "dist/calendar-card-pro.js",
+  "main": "dist/calendar-card-pro-plus.js",
   "scripts": {
     "dev": "rollup -c --watch",
     "build": "cross-env NODE_ENV=prod rollup -c",
@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/alexpfau/calendar-card-pro.git"
+    "url": "https://github.com/immortalserg/calendar-card-pro-plus.git"
   },
   "keywords": [
     "calendar",
@@ -33,9 +33,9 @@
   "author": "Alex Pfau",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/alexpfau/calendar-card-pro/issues"
+    "url": "https://github.com/immortalserg/calendar-card-pro-plus/issues"
   },
-  "homepage": "https://calendar-card-pro.alexpfau.com",
+  "homepage": "https://github.com/immortalserg/calendar-card-pro-plus",
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@rollup/plugin-commonjs": "^29.0.3",

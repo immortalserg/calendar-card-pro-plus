@@ -16801,10 +16801,10 @@ if (element) {
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: 'calendar-card-pro-dev',
-  name: 'Calendar Card Pro',
+  name: 'Calendar Card Pro Plus',
   preview: true,
   description: 'A calendar card that supports multiple calendars with individual styling.',
   // Home Assistant shows it as the help icon of its card editor dialog, so it opens on the docs.
-  documentationURL: 'https://calendar-card-pro.alexpfau.com',
+  documentationURL: 'https://github.com/immortalserg/calendar-card-pro-plus',
   getEntitySuggestion: Config.getEntitySuggestion,
 });

@@ -35,6 +35,7 @@ export const CARD_LANGUAGES = [
   'it',
   'ja',
   'ko',
+  'lb',
   'lt',
   'lv',
   'nb',

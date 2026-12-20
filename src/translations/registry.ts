@@ -33,6 +33,7 @@ import isTranslations from './languages/is.json';
 import itTranslations from './languages/it.json';
 import jaTranslations from './languages/ja.json';
 import koTranslations from './languages/ko.json';
+import lbTranslations from './languages/lb.json';
 import ltTranslations from './languages/lt.json';
 import lvTranslations from './languages/lv.json';
 import nbTranslations from './languages/nb.json';
@@ -83,6 +84,7 @@ export const CARD_LANGUAGE_STRINGS: Readonly<Record<string, CardTranslations>> =
   it: itTranslations,
   ja: jaTranslations,
   ko: koTranslations,
+  lb: lbTranslations,
   lt: ltTranslations,
   lv: lvTranslations,
   nb: nbTranslations,

@@ -2,6 +2,7 @@
  * Localization hooks for Home Assistant form labels and helpers.
  */
 
+import { PLUS_STRINGS } from './plus-strings';
 import { FULL_SIZE_KEY } from './full-size';
 import type { HaFormSchema } from './ha-form';
 import { EDITOR_STRINGS } from './strings';
@@ -33,6 +34,8 @@ export function humanize(key: string): string {
  * @returns The resolved string, or `undefined` when no source defines the key
  */
 export function lookup(language: string, key: string): string | undefined {
+  const plus = PLUS_STRINGS[language.toLowerCase().split(/[-_]/)[0]]?.[key] ?? PLUS_STRINGS.en[key];
+  if (plus !== undefined) return plus;
   const translated = EDITOR_HELD_STRINGS[language.toLowerCase()]?.[key];
   if (translated !== undefined) {
     return translated;

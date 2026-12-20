@@ -30,6 +30,7 @@ import is from './is.json';
 import it from './it.json';
 import ja from './ja.json';
 import ko from './ko.json';
+import lb from './lb.json';
 import lt from './lt.json';
 import lv from './lv.json';
 import nb from './nb.json';
@@ -75,6 +76,7 @@ export const TODO_LANGUAGE_STRINGS: Readonly<Record<string, TodoStrings>> = {
   it: it,
   ja: ja,
   ko: ko,
+  lb: lb,
   lt: lt,
   lv: lv,
   nb: nb,

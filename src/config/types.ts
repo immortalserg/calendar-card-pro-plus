@@ -1036,6 +1036,10 @@ export interface MonthOverrides extends Omit<SharedViewOverrides, MonthIgnoredSh
 /** Calendar entity configuration. */
 export interface EntityConfig {
   entity: string;
+  event_preset?: string;
+  preset_colors?: boolean;
+  preset_icons?: boolean;
+  preset_translate?: boolean;
   /**
    * The calendar's name wherever the card itself names it: the legend, the event popover,
    * the "Couldn't load" notice and the grid's screen-reader names. Unset, it is Home
