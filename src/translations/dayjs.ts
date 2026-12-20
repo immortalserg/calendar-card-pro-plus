@@ -25,7 +25,6 @@ import 'dayjs/locale/hr';
 import 'dayjs/locale/hu';
 import 'dayjs/locale/is';
 import 'dayjs/locale/it';
-import 'dayjs/locale/lb';
 import 'dayjs/locale/ja';
 import 'dayjs/locale/ko';
 import 'dayjs/locale/lt';
@@ -168,6 +167,7 @@ export function getRelativeTimeString(date: Date, locale: string, reference?: Da
  */
 export const INTL_WORDED: Readonly<Record<string, 'every' | 'counts'>> = {
   ar: 'every',
+  lb: 'every',
   hr: 'every',
   lt: 'every',
   'zh-cn': 'every',
@@ -218,6 +218,8 @@ function speaksRelativeTime(language: string): boolean {
  * string on the card still in Cyrillic.
  */
 const DAYJS_LOCALE_NAMES: Record<string, string> = {
+  // Day.js ships Luxembourgish dates but no relative-time grammar; use Intl for its words.
+  lb: 'en',
   sr: 'sr-cyrl',
   'sr-latn': 'sr',
 };
