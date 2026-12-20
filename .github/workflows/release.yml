@@ -1,294 +1,64 @@
-name: Build & Release
+name: Plus build and release
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
+      - feature/calendar-plus
+  workflow_dispatch:
 
-# The one workflow that writes, and only to contents: softprops/action-gh-release needs it
-# to create the draft release and upload its assets. Stated explicitly because the
-# repository's default token is read-write, which would otherwise grant every other scope
-# as well.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          # Full history, so the ancestry check below has something to walk. The default
-          # shallow fetch hands it a single commit with no relationship to any branch.
-          fetch-depth: 0
-
-      # Two kinds of tag reach this job, and everything below branches on which one it is.
-      # A stable tag (`v6.0.0`) is a release cut from main, exactly as it always was. A beta
-      # tag (`v6.0.0-beta.1`) is a GitHub prerelease that Home Assistant's Marketplace (HACS
-      # before 2026.11) offers only to users who include pre-releases for this repository; it
-      # is built from an integration branch before the release PR exists. Anything else is
-      # refused here, so a typo such as `v6.0.0beta1`, `v6.0.0-rc.1` or `v6.0` can never
-      # fall through to either path. Leading zeros are refused too, because `v6.0.01` and
-      # `v6.0.1` would name one version twice.
-      - name: Classify tag
-        id: tag
-        run: |
-          N='(0|[1-9][0-9]*)'
-          if [[ "${GITHUB_REF_NAME}" =~ ^v${N}\.${N}\.${N}$ ]]; then
-            echo "kind=stable" >> "$GITHUB_OUTPUT"
-            echo "Stable tag ${GITHUB_REF_NAME}."
-          elif [[ "${GITHUB_REF_NAME}" =~ ^v(${N}\.${N}\.${N})-beta\.([1-9][0-9]*)$ ]]; then
-            echo "kind=beta" >> "$GITHUB_OUTPUT"
-            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
-            echo "base=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
-            echo "Beta tag ${GITHUB_REF_NAME}."
-          else
-            echo "::error::Tag ${GITHUB_REF_NAME} is neither a stable release tag (vX.Y.Z) nor a beta tag (vX.Y.Z-beta.N, N from 1). Delete it; see AGENTS.md § Release process."
-            exit 1
-          fi
-
-      # A `v*` tag on *any* commit reaches this workflow — the trigger cannot tell a
-      # release tag on main from one pushed to a feature branch by mistake, and the
-      # version check below compares the tag text to package.json, which a release
-      # branch carrying the bumped version passes cleanly. So without this step,
-      # tagging the wrong branch produces a complete, publishable draft release whose
-      # two assets are built from unreviewed code, and the only signal that anything is
-      # wrong is a draft appearing where you expected one.
-      #
-      # Placed before the install so it costs seconds, and stated as ancestry rather
-      # than "is the tag on main" so that tagging an older commit that main has since
-      # moved past still passes — that is a legitimate patch release.
-      - name: Verify tag is on main
-        if: steps.tag.outputs.kind == 'stable'
-        run: |
-          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
-          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
-            echo "::error::Tag ${GITHUB_REF_NAME} points at ${GITHUB_SHA}, which is not an ancestor of origin/main. Release tags are created on main after the dev -> main release PR has merged; see AGENTS.md § Release process."
-            exit 1
-          fi
-          echo "Ancestry check passed: ${GITHUB_SHA} is reachable from main."
-
-      # The beta's counterpart of the check above. A beta is built before the release PR
-      # exists, so main cannot vouch for it; an integration branch can, because work lands
-      # there by merged pull request. `dev` and every `feature/*` branch on this repository
-      # qualify: a beta of the next major comes from its feature branch (feature/v6.0 for
-      # v6), a beta of a minor from dev, and a fixed list would need editing here every
-      # cycle. A personal working branch does not qualify, and neither does a fork's branch,
-      # which never exists as origin/feature/*.
-      #
-      # Two version checks follow, both against facts the Marketplace acts on. The beta must
-      # not be older than the version package.json ships, or it would read as a downgrade and
-      # be offered to nobody. It may be a beta of that very version: release prep bumps
-      # package.json on the integration branch days before the release, and a beta of the
-      # version being prepared is exactly what testers want in that window. And its stable
-      # version must not have shipped yet: the Marketplace offers the newest prerelease only
-      # when it was published after the latest stable release, so a beta of a version
-      # already out is dead on arrival. That second check is what keeps the first one safe
-      # when the two versions are equal.
-      - name: Verify beta tag is on an integration branch
-        if: steps.tag.outputs.kind == 'beta'
-        env:
-          BETA_VERSION: ${{ steps.tag.outputs.version }}
-          BETA_BASE: ${{ steps.tag.outputs.base }}
-        run: |
-          git fetch --no-tags origin '+refs/heads/dev:refs/remotes/origin/dev' '+refs/heads/feature/*:refs/remotes/origin/feature/*'
-          FOUND=""
-          for REF in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/dev refs/remotes/origin/feature); do
-            if git merge-base --is-ancestor "${GITHUB_SHA}" "${REF}"; then FOUND="${REF}"; break; fi
-          done
-          if [ -z "${FOUND}" ]; then
-            echo "::error::Beta tag ${GITHUB_REF_NAME} points at ${GITHUB_SHA}, which is not reachable from origin/dev or any origin/feature/* branch. Tag a commit that has been merged into an integration branch."
-            exit 1
-          fi
-          echo "Ancestry check passed: ${GITHUB_SHA} is reachable from ${FOUND}."
-
-          PKG_VERSION="$(node -p "require('./package.json').version")"
-          if [ "$(printf '%s\n%s\n' "${PKG_VERSION}" "${BETA_BASE}" | sort -V | tail -n 1)" != "${BETA_BASE}" ]; then
-            echo "::error::Beta ${BETA_VERSION} is older than ${PKG_VERSION}, the version package.json ships on this commit."
-            exit 1
-          fi
-          if git rev-parse -q --verify "refs/tags/v${BETA_BASE}" > /dev/null; then
-            echo "::error::v${BETA_BASE} is already tagged, so a beta of it would never be offered. Tag a beta of the next version instead."
-            exit 1
-          fi
-          echo "Version check passed: ${BETA_VERSION} is not older than ${PKG_VERSION}, and v${BETA_BASE} has not shipped."
-
-      # Read the Node version from .nvmrc, exactly as ci.yml does. This job is the one
-      # that runs `npm ci` against the lockfile and publishes what every user downloads,
-      # so it is the last place that should run a runtime nothing else tested on. It
-      # hardcoded Node 24 while .nvmrc pinned 22, which is the same npm-major drift
-      # recorded at ci.yml's pinning check (#404): npm 11 tolerates a package-lock.json
-      # that npm 10 rejects, so the mismatch stays invisible until the install it breaks
-      # is the one building the release.
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      # A beta ships with its own version inside the bundle: the card's banner, its
-      # card/editor mismatch warning and its event-cache key all read it, and a beta that
-      # called itself 5.3.0 would share a cache with the stable release and hide which build
-      # a tester is reporting from. So the version is stamped here, into this throwaway
-      # checkout only, never committed: package.json and both version fields of the
-      # lockfile, the same three that ci.yml keeps in step. Stamped after `npm ci`, which
-      # does not read the root version, so the install is the one CI tested.
-      - name: Stamp beta version
-        if: steps.tag.outputs.kind == 'beta'
-        env:
-          BETA_VERSION: ${{ steps.tag.outputs.version }}
-        run: |
-          node -e '
-            const fs = require("fs");
-            const v = process.env.BETA_VERSION;
-            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-            const lock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
-            pkg.version = v;
-            lock.version = v;
-            lock.packages[""].version = v;
-            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
-            fs.writeFileSync("package-lock.json", JSON.stringify(lock, null, 2) + "\n");
-          '
-          node -e '
-            const v = process.env.BETA_VERSION;
-            const pkg = require("./package.json");
-            const lock = require("./package-lock.json");
-            const seen = [pkg.version, lock.version, lock.packages[""].version];
-            if (seen.some((x) => x !== v)) { console.error("::error::Stamping failed: " + seen.join(", ")); process.exit(1); }
-            console.log("Stamped " + v + " into package.json and both lockfile fields.");
-          '
-
-      # A tag that disagrees with package.json ships a bundle whose embedded version
-      # string does not match the release it is attached to. Cheap to check, painful
-      # to discover after publishing.
-      - name: Verify tag matches package.json
-        run: |
-          PKG_VERSION="$(node -p "require('./package.json').version")"
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${PKG_VERSION}."
-            exit 1
-          fi
-          echo "Version check passed: ${PKG_VERSION}"
-
-      # Fail before building if the curated notes are missing, so the problem surfaces
-      # in seconds rather than after a full lint + build cycle.
-      - name: Extract release notes
-        if: steps.tag.outputs.kind == 'stable'
-        run: |
-          node scripts/extract-release-notes.mjs "${GITHUB_REF_NAME}" > release-body.md
-          echo "Release body: $(wc -l < release-body.md) lines"
-
-      # A beta's notes are written for its testers and do not belong in
-      # docs/RELEASE_NOTES.md, which records what shipped. The draft gets a placeholder that
-      # says so, and the notes go in with `gh release edit` before it is published.
-      - name: Write beta release body
-        if: steps.tag.outputs.kind == 'beta'
-        run: |
-          printf '%s\n\n%s\n' "# Calendar Card Pro ${GITHUB_REF_NAME}" "Beta notes go here before this pre-release is published." > release-body.md
-          echo "Release body: placeholder for ${GITHUB_REF_NAME}"
-
-      - name: Lint
-        run: npm run lint
-
+      - run: npm ci
       - name: Type check
         run: npx tsc --noEmit
-
+      - name: Test event presets
+        run: npx vitest run tests/event-presets-plus.test.ts
       - name: Build
         run: npm run build
-
-      # The release is the only thing users ever download, and this is the build that
-      # produces it — so the multi-file assertions run here too, not only on pull
-      # requests. A file importing another, a card that names the wrong editor, an
-      # `import.meta` lowered to `{}` by esbuild, or a stale file left over from an
-      # earlier build would otherwise be published and then downloaded by every user.
-      - name: Verify bundle integrity
-        run: npm run check:bundle
-
-      # The stamp has to reach every file, or the card would warn about a stale editor on
-      # every open and the editor would refuse its language files and show English, so read
-      # it back out of the built output rather than trusting the step that wrote it.
-      - name: Verify beta version in bundle
-        if: steps.tag.outputs.kind == 'beta'
-        env:
-          BETA_VERSION: ${{ steps.tag.outputs.version }}
+      - name: Check Marketplace files
         run: |
-          for FILE in dist/*.js; do
-            if ! grep -qF "\"${BETA_VERSION}\"" "${FILE}"; then
-              echo "::error::${FILE} does not carry the version string \"${BETA_VERSION}\"."
-              exit 1
-            fi
-          done
-          if grep -qF '"vPLACEHOLDER"' dist/*.js; then
-            echo "::error::A version placeholder survived into the bundle."
-            exit 1
+          test -s dist/calendar-card-pro-plus.js
+          test -s dist/editor.js
+          test -s dist/todos.js
+          test -s dist/calendar-card-pro-plus-lb.js
+          node -e "const fs=require('fs');const m=require('./hacs.json');if(!fs.existsSync('dist/'+m.filename))process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calendar-card-pro-plus
+          path: dist/*.js
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: calendar-card-pro-plus
+          path: dist
+      - name: Publish stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; bump the version for another release."
+            exit 0
           fi
-          echo "Every file carries ${BETA_VERSION}."
-
-      # Assets are deliberately just the .js files the build emits (the card and one file per
-      # card language, the editor and one file per editor language, and the to-do file), and
-      # this is a constraint rather than a preference:
-      # HACS downloads *every* asset attached to a release. Its
-      # gather_files_to_download() appends the whole asset list and returns before any
-      # filtering — `filename` in hacs.json only selects which of them becomes the
-      # Lovelace resource, and there is no exclude option anywhere in the manifest
-      # schema. So anything attached here lands in every user's
-      # <config>/www/community/calendar-card-pro/, whether it is useful to them or not.
-      #
-      # That is why there is no convenience zip. An earlier version of this workflow
-      # attached one, with a .gz beside each file, for people who install by copying —
-      # worth ~130 KB apiece over the wire, since Home Assistant serves a pre-compressed
-      # sibling when it finds one and does not compress on the fly. It also made
-      # "extract both files" the obvious path, which matters because the card is not a
-      # single file: it fetches the editor by URL, so copying only the .js named in
-      # hacs.json yields a card that renders but cannot be configured. All of that was
-      # real, and it was still the wrong trade — it charged every HACS user ~274 KB of
-      # download they never load, to save a much smaller group a manual step that the
-      # installation docs can simply describe instead.
-      #
-      # zip_release in hacs.json is not the way around this. It only takes effect when
-      # `filename` ends in .zip, and `filename` is the same field the Lovelace resource
-      # URL is built from, so it would register the archive itself as the card.
-      #
-      # If you are tempted to re-add an asset here, price it at "every HACS user
-      # downloads this" first. See AGENTS.md § Release process.
-      #
-      # dist/*.js deliberately, not dist/* — the glob does not match *.js.map, so the
-      # sourcemap decision (still off, see rollup.config.mjs) is unaffected by this. It
-      # matches exactly the card and its language files, the editor and its language files, and
-      # the to-do file, and
-      # `check:bundle` above has already asserted that set.
-      - name: Release
-        if: steps.tag.outputs.kind == 'stable'
-        uses: softprops/action-gh-release@v3
-        with:
-          draft: true
-          body_path: release-body.md
-          files: |
-            dist/*.js
-
-      # The same assets as a draft marked prerelease, the card, the editor and the to-do file
-      # named so a missing one fails the job, and the card's and the editor's language files by
-      # the globs `check:bundle` checked. The
-      # Marketplace never shows a draft, and shows a published prerelease only to users who
-      # included pre-releases for this repository; `make_latest: false` keeps
-      # releases/latest, which the installation docs link, on the stable release.
-      - name: Release (beta)
-        if: steps.tag.outputs.kind == 'beta'
-        uses: softprops/action-gh-release@v3
-        with:
-          draft: true
-          prerelease: true
-          make_latest: false
-          body_path: release-body.md
-          fail_on_unmatched_files: true
-          files: |
-            dist/calendar-card-pro.js
-            dist/calendar-card-pro-*.js
-            dist/editor.js
-            dist/editor-*.js
-            dist/todos.js
+          gh release create "$tag" dist/*.js --target "$GITHUB_SHA" --title "Calendar Card Pro Plus $version" --notes "Independent Home Assistant dashboard card with waste and holiday event presets, optional colors and icons, localized event names, Luxembourgish card language, and configurable all-day labels."

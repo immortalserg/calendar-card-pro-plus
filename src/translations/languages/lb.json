@@ -1,37 +1,8 @@
 {
   "futureConfig": "Dës Kaart gouf mat enger méi neier Versioun vu Calendar Card Pro Plus gespäichert. Aktualiséier d’Kaart.",
-  "daysOfWeek": [
-    "Son",
-    "Méi",
-    "Dën",
-    "Mët",
-    "Don",
-    "Fre",
-    "Sam"
-  ],
-  "fullDaysOfWeek": [
-    "Sonndeg",
-    "Méindeg",
-    "Dënschdeg",
-    "Mëttwoch",
-    "Donneschdeg",
-    "Freideg",
-    "Samschdeg"
-  ],
-  "months": [
-    "Jan",
-    "Feb",
-    "Mäe",
-    "Abr",
-    "Mee",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Okt",
-    "Nov",
-    "Dez"
-  ],
+  "daysOfWeek": ["Son", "Méi", "Dën", "Mët", "Don", "Fre", "Sam"],
+  "fullDaysOfWeek": ["Sonndeg", "Méindeg", "Dënschdeg", "Mëttwoch", "Donneschdeg", "Freideg", "Samschdeg"],
+  "months": ["Jan", "Feb", "Mäe", "Abr", "Mee", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
   "allDay": "de ganzen Dag",
   "multiDay": "bis",
   "untilTime": "bis {time}",
