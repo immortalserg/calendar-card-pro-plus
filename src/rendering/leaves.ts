@@ -982,6 +982,7 @@ function renderEventTitle(
   entityLabelAlt = '',
   hass?: Types.Hass | null,
   aside?: TemplateResult,
+  decoration?: EventContentParts,
 ): TemplateResult {
   const isEmptyDay = !!event._isEmptyDay;
   const showEmptyDayCheckmark = isEmptyDay && !event._isCustomEmptyText;
@@ -1007,7 +1008,7 @@ function renderEventTitle(
   const labelIconColor = TemplateValues.colorOf(event._matchedConfig?.label_icon_color, hass);
   const labelType = event._matchedConfig?.label_type;
 
-  const titleString = showEmptyDayCheckmark ? `✓ ${event.summary}` : event.summary;
+  const titleString = showEmptyDayCheckmark ? `✓ ${event.summary}` : (decoration?.displayTitle ?? event.summary);
   // A title with a time beside it wraps across the row, and the time ends its last line; see
   // `Helpers.titleBesideTimeLayout`. With `title_max_lines: 1` it is kept to one line instead:
   // the time takes the line's end and the title has the rest, cut with "…" where it is too long,
@@ -1122,13 +1123,14 @@ function renderEventTitle(
     : nothing;
 
   // prettier-ignore
+  const decoratedTitle = renderPresetTitle(titleText, decoration?.displayIcon);
   const titleContent = titlePill
     ? html`<span
         class=${pillClass}
         style=${pillStyle}
-        >${pillLead}${titleText}</span
+        >${pillLead}${decoratedTitle}</span
       >`
-    : titleText;
+    : decoratedTitle;
 
   // `scroll_long_titles` forces the title onto a single line so it can scroll horizontally
   // when it overflows. That mode and `title_max_lines` are mutually exclusive by nature —
@@ -1172,7 +1174,7 @@ function renderEventTitle(
   const titleDir = oneLineTitle
     ? isEmptyDay
       ? nothing
-      : (titleDirection(event.summary ?? '') ?? nothing)
+      : (titleDirection(titleString ?? '') ?? nothing)
     : titleWords
       ? 'auto'
       : nothing;
@@ -1191,7 +1193,7 @@ function renderEventTitle(
   // stylesheet keeps the time on the dashboard's side of it.
   const summaryDir =
     !titleWords && !oneLineTitle && !isEmptyDay && config.title_max_lines > 0
-      ? (titleDirection(event.summary ?? '') ?? nothing)
+      ? (titleDirection(titleString ?? '') ?? nothing)
       : nothing;
 
   // `label_image_size`, written only where the calendar sets it: a picture label's height and its
@@ -1392,7 +1394,13 @@ export function eventWeatherContent(
 /**
  * Locals that `renderEventContent` needs but must not recompute.
  */
+export function renderPresetTitle(title: string | TemplateResult | undefined, icon?: string) {
+  return icon ? html`<ha-icon icon=${icon} style="--mdc-icon-size: 1em; margin-inline-end: 4px; vertical-align: middle; color: var(--calendar-card-event-accent-bar-color, currentColor)" aria-hidden="true"></ha-icon>${title}` : title;
+}
+
 export interface EventContentParts {
+  displayTitle?: string;
+  displayIcon?: string;
   eventTime: string;
 
   /**
@@ -1866,6 +1874,7 @@ export function renderEventContent(
           entityLabelAlt,
           hass,
           aside,
+          parts,
         ),
       hiddenLabelNames,
       shouldShowTime,
@@ -1889,7 +1898,7 @@ export function renderEventContent(
   // prettier-ignore
   return html`
     <div class="event-content">
-      ${withHiddenLabelNames(hiddenLabelNames, renderEventTitle(event, config, entityLabel, titleForecasts, titlePill, mergedLabels, titleWords, entityLabelAlt, hass))}
+      ${withHiddenLabelNames(hiddenLabelNames, renderEventTitle(event, config, entityLabel, titleForecasts, titlePill, mergedLabels, titleWords, entityLabelAlt, hass, undefined, parts))}
       <div class="time-location">
         ${progressRow}
         ${shouldShowTime

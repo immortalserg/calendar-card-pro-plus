@@ -1016,6 +1016,10 @@ export const ENTRY_GROUPS: ReadonlyArray<HeadingDef> = [
       ['calendar:label_image_size', A],
       ['calendar:color', A],
       ['calendar:text_scale', A],
+      ['calendar:event_preset', A],
+      ['calendar:preset_colors', A],
+      ['calendar:preset_icons', A],
+      ['calendar:preset_translate', A],
     ],
   },
   {

@@ -13,6 +13,10 @@ import { bool, color, select, text } from './common';
 export const INHERIT = 'inherit';
 
 export const ENTITY_TRISTATE_VALUES: Readonly<Record<string, ReadonlyArray<string>>> = {
+  event_preset: ["none","waste_lu","holidays_lu","holidays_fr","holidays_de","holidays_ru","birthdays"],
+  preset_colors: [INHERIT, 'show', 'hide'],
+  preset_icons: [INHERIT, 'show', 'hide'],
+  preset_translate: [INHERIT, 'show', 'hide'],
   show_time: [INHERIT, 'show', 'hide'],
   show_location: [INHERIT, 'show', 'hide'],
   show_description: [INHERIT, 'show', 'hide'],
@@ -51,6 +55,10 @@ export const ENTITY_TRISTATE_VALUES: Readonly<Record<string, ReadonlyArray<strin
 export const ENTITY_TRISTATE_STORED: Readonly<
   Record<string, Readonly<Record<string, boolean | string | undefined>>>
 > = {
+  event_preset: { none: undefined, waste_lu: 'waste_lu', holidays_lu: 'holidays_lu', holidays_fr: 'holidays_fr', holidays_de: 'holidays_de', holidays_ru: 'holidays_ru', birthdays: 'birthdays' },
+  preset_colors: { [INHERIT]: undefined, show: true, hide: false },
+  preset_icons: { [INHERIT]: undefined, show: true, hide: false },
+  preset_translate: { [INHERIT]: undefined, show: true, hide: false },
   show_time: { [INHERIT]: undefined, show: true, hide: false },
   show_location: { [INHERIT]: undefined, show: true, hide: false },
   show_description: { [INHERIT]: undefined, show: true, hide: false },
@@ -103,6 +111,7 @@ export const ENTITY_TRISTATE_STORED: Readonly<
  * than bending it: one dropdown entry per behavior, still, in both directions.
  */
 export const ENTITY_TRISTATE_DEFAULT: Readonly<Record<string, string>> = {
+  event_preset: 'none',
   filter_field: 'title',
   replace_field: 'title',
   year_field: 'description',
@@ -437,6 +446,10 @@ export function buildEntitySchema(ctx: SchemaCtx): HaFormSchema[] {
     accentColorMode(ctx.language),
     color('accent_color'),
     text('name'),
+    choice(ctx.language, 'event_preset'),
+    choice(ctx.language, 'preset_colors'),
+    choice(ctx.language, 'preset_icons'),
+    choice(ctx.language, 'preset_translate'),
     // Beside `name` because both belong to the calendar rather than to this block, and both
     // are about the calendar filter's entry for it: what it says, and whether there is one.
     // Everything after them says how this calendar's events look.

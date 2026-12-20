@@ -4,6 +4,7 @@
  * List, column and grid views all use these derived values so event content cannot drift.
  */
 
+import { matchPreset } from './event-presets';
 import * as AccentText from './accent-text';
 import type { EventContentParts } from './leaves';
 import * as TextScale from './text-scale';
@@ -482,8 +483,15 @@ export function buildEventPresentation(
   const mergedAccent =
     event._mergedFrom && event._mergedFrom.length > 1 ? config.duplicate_accent_color : undefined;
 
+  const settings = event._matchedConfig;
+  const preset = !event._privateTitle && !event._isEmptyDay && settings?.event_preset
+    ? matchPreset(settings.event_preset, event.summary ?? '', language)
+    : null;
+  const presetColor = preset && settings?.preset_colors !== false ? preset.color : undefined;
+  const displayTitle = preset && settings?.preset_translate !== false ? preset.label : undefined;
+  const displayIcon = preset && settings?.preset_icons !== false ? preset.icon : undefined;
   const entityAccentColor =
-    mergedAccent ||
+    presetColor || mergedAccent ||
     EventUtils.getEntityAccentColorWithOpacity(
       event._entityId,
       config,
@@ -494,11 +502,11 @@ export function buildEventPresentation(
     );
 
   const backgroundOpacity =
-    config.event_background_opacity > 0 ? config.event_background_opacity : 0;
+    config.event_background_opacity > 0 ? config.event_background_opacity : presetColor ? 12 : 0;
   const entityAccentBackgroundColor =
     backgroundOpacity > 0
-      ? mergedAccent
-        ? Helpers.convertToRGBA(mergedAccent, backgroundOpacity)
+      ? presetColor || mergedAccent
+        ? Helpers.convertToRGBA((presetColor || mergedAccent)!, backgroundOpacity)
         : EventUtils.getEntityAccentColorWithOpacity(
             event._entityId,
             config,
@@ -668,6 +676,8 @@ export function buildEventPresentation(
   const labelsShown = config.show_labels !== false;
 
   const contentParts: EventContentParts = {
+    ...(displayTitle !== undefined ? { displayTitle } : {}),
+    ...(displayIcon !== undefined ? { displayIcon } : {}),
     eventTime,
     eventTimeEnd: FormatUtils.droppableTimeEnd(eventTimeParts),
     eventTimeDuration: FormatUtils.durationSuffix(eventTimeParts),
@@ -704,7 +714,7 @@ export function buildEventPresentation(
     textScaleProperties: TextScale.textScaleProperties(config, textScale),
     textScaled: textScale !== 1,
     showsTime: showTime,
-    titleDir: TextDirection.titleAgainstDashboard(event.summary ?? '', dashboard),
+    titleDir: TextDirection.titleAgainstDashboard(displayTitle ?? event.summary ?? '', dashboard),
     contentParts,
   };
 }

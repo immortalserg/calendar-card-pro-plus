@@ -25,6 +25,7 @@ import 'dayjs/locale/hr';
 import 'dayjs/locale/hu';
 import 'dayjs/locale/is';
 import 'dayjs/locale/it';
+import 'dayjs/locale/lb';
 import 'dayjs/locale/ja';
 import 'dayjs/locale/ko';
 import 'dayjs/locale/lt';
@@ -259,6 +260,7 @@ function mapLocale(locale: string): string {
     'hu',
     'is',
     'it',
+    'lb',
     'ja',
     'ko',
     'lt',
