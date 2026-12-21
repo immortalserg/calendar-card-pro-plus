@@ -32,4 +32,4 @@ Per-calendar presets: `waste_lu`, `holidays_lu`, `holidays_fr`, `holidays_de`, `
 
 The existing single-day and multi-day all-day time switches hide those time rows; disable the all-day badge too if no all-day label is wanted. Timed event times remain visible.
 
-Luxembourgish card and to-do strings are added. The new editor controls are localized in the nine languages; other editor keys retain upstream translations or English fallback.
+Luxembourgish card and to-do strings are added. The new editor controls are localized in the nine languages. Russian, French, Ukrainian, Portuguese and Luxembourgish editor dictionaries cover common settings and navigation; Russian additionally covers most advanced setting labels. Untranslated keys and extended help use English fallback.

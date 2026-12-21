@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - feature/calendar-plus
+      - 'feature/**'
   workflow_dispatch:
 
 permissions:
@@ -22,14 +22,15 @@ jobs:
       - run: npm ci
       - name: Type check
         run: npx tsc --noEmit
-      - name: Test event presets
-        run: npx vitest run tests/event-presets-plus.test.ts
+      - name: Test event presets and editor localization
+        run: npx vitest run tests/event-presets-plus.test.ts tests/editor-plus-localization.test.ts
       - name: Build
         run: npm run build
       - name: Check Marketplace files
         run: |
           test -s dist/calendar-card-pro-plus.js
           test -s dist/editor.js
+          for lang in ru fr uk pt lb; do test -s "dist/editor-$lang.js"; done
           test -s dist/todos.js
           test -s dist/calendar-card-pro-plus-lb.js
           node -e "const fs=require('fs');const m=require('./hacs.json');if(!fs.existsSync('dist/'+m.filename))process.exit(1)"
@@ -61,4 +62,4 @@ jobs:
             echo "Release $tag already exists; bump the version for another release."
             exit 0
           fi
-          gh release create "$tag" dist/*.js --target "$GITHUB_SHA" --title "Calendar Card Pro Plus $version" --notes "Independent Home Assistant dashboard card with waste and holiday event presets, optional colors and icons, localized event names, Luxembourgish card language, and configurable all-day labels."
+          gh release create "$tag" dist/*.js --target "$GITHUB_SHA" --title "Calendar Card Pro Plus $version" --notes "Adds localized editor controls and navigation for Russian, French, Ukrainian, Portuguese and Luxembourgish. Russian covers most settings; longer help texts and less common settings retain English fallback."
