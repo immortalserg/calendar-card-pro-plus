@@ -452,6 +452,7 @@ export function buildEntitySchema(ctx: SchemaCtx): HaFormSchema[] {
     choice(ctx.language, 'event_preset'),
     choice(ctx.language, 'preset_colors'),
     choice(ctx.language, 'preset_icons'),
+    { name: 'event_icon_rules', selector: { object: {} } },
     { name: 'preset_icon_size', selector: { number: { min: 1, max: 128, mode: 'box' } } },
     { name: 'preset_icon_gap', selector: { number: { min: 0, max: 64, mode: 'box' } } },
     choice(ctx.language, 'preset_icon_alignment'),

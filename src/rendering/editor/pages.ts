@@ -1019,6 +1019,7 @@ export const ENTRY_GROUPS: ReadonlyArray<HeadingDef> = [
       ['calendar:event_preset', A],
       ['calendar:preset_colors', A],
       ['calendar:preset_icons', A],
+      ['calendar:event_icon_rules', A],
       ['calendar:preset_icon_size', A],
       ['calendar:preset_icon_gap', A],
       ['calendar:preset_icon_alignment', A],

@@ -62,4 +62,4 @@ jobs:
             echo "Release $tag already exists; bump the version for another release."
             exit 0
           fi
-          gh release create "$tag" dist/*.js --target "$GITHUB_SHA" --title "Calendar Card Pro Plus $version" --notes "Adds per-calendar preset icon size, spacing, vertical alignment and custom color. Default icon size is 20 px; all new editor controls are localized in nine languages."
+          gh release create "$tag" dist/*.js --target "$GITHUB_SHA" --title "Calendar Card Pro Plus $version" --notes "Adds per-calendar event title regular-expression icon rules, optional rule colors and editor translations in nine languages. The first matching rule overrides automatic preset icons."

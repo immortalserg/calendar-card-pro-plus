@@ -1033,12 +1033,22 @@ export interface MonthOverrides extends Omit<SharedViewOverrides, MonthIgnoredSh
   cell_time_font_size?: string;
 }
 
+/** Assign an icon to a calendar event whose title matches a regular expression. */
+export interface EventIconRule {
+  pattern: string;
+  icon: string;
+  color?: string;
+  flags?: string;
+}
+
 /** Calendar entity configuration. */
 export interface EntityConfig {
   entity: string;
   event_preset?: string;
   preset_colors?: boolean;
   preset_icons?: boolean;
+  /** First matching title rule wins; independent of the built-in event preset. */
+  event_icon_rules?: EventIconRule[];
   /** Preset event icon size and space after it, in pixels. */
   preset_icon_size?: number;
   preset_icon_gap?: number;

@@ -29,7 +29,9 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icon_alignment.option.bottom.label": "Bottom",
     "entity.preset_icon_size.helper": "Default: 20 px.",
     "entity.preset_icon_gap.helper": "Default: 4 px.",
-    "entity.preset_icon_color.helper": "Leave empty to use the event type's color."
+    "entity.preset_icon_color.helper": "Leave empty to use the event type's color.",
+    "entity.event_icon_rules": "Icon rules (event title)",
+    "entity.event_icon_rules.helper": "YAML list of pattern (regular expression), icon and optional color / flags. First match wins; case-insensitive by default. Works without a preset."
   },
   "ru": {
     "entity.event_preset": "Тип событий",
@@ -64,7 +66,9 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icon_alignment.option.bottom.label": "Снизу",
     "entity.preset_icon_size.helper": "По умолчанию: 20 px.",
     "entity.preset_icon_gap.helper": "По умолчанию: 4 px.",
-    "entity.preset_icon_color.helper": "Оставьте пустым, чтобы использовать цвет типа события."
+    "entity.preset_icon_color.helper": "Оставьте пустым, чтобы использовать цвет типа события.",
+    "entity.event_icon_rules": "Правила значков по названию события",
+    "entity.event_icon_rules.helper": "Список YAML: pattern — регулярное выражение, icon — значок, color и flags — необязательно. Первое совпадение имеет приоритет; регистр не учитывается по умолчанию. Работает без профиля."
   },
   "fr": {
     "entity.event_preset": "Type d’événements",
@@ -99,7 +103,9 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icon_alignment.option.bottom.label": "Bas",
     "entity.preset_icon_size.helper": "Par défaut : 20 px.",
     "entity.preset_icon_gap.helper": "Par défaut : 4 px.",
-    "entity.preset_icon_color.helper": "Laisser vide pour utiliser la couleur du type d’événement."
+    "entity.preset_icon_color.helper": "Laisser vide pour utiliser la couleur du type d’événement.",
+    "entity.event_icon_rules": "Règles d’icônes par titre",
+    "entity.event_icon_rules.helper": "Liste YAML : pattern (expression régulière), icon et, facultativement, color / flags. La première règle correspondante s’applique, sans distinction de casse par défaut. Fonctionne sans profil."
   },
   "de": {
     "entity.event_preset": "Ereignisprofil",
@@ -134,7 +140,9 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icon_alignment.option.bottom.label": "Unten",
     "entity.preset_icon_size.helper": "Standard: 20 px.",
     "entity.preset_icon_gap.helper": "Standard: 4 px.",
-    "entity.preset_icon_color.helper": "Leer lassen, um die Farbe des Ereignistyps zu verwenden."
+    "entity.preset_icon_color.helper": "Leer lassen, um die Farbe des Ereignistyps zu verwenden.",
+    "entity.event_icon_rules": "Symbolregeln nach Ereignistitel",
+    "entity.event_icon_rules.helper": "YAML-Liste: pattern (regulärer Ausdruck), icon und optional color / flags. Der erste Treffer gilt, standardmäßig ohne Beachtung der Großschreibung. Funktioniert ohne Profil."
   },
   "lb": {
     "entity.event_preset": "Evenementprofil",
@@ -169,7 +177,9 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icon_alignment.option.bottom.label": "Ënnen",
     "entity.preset_icon_size.helper": "Standard: 20 px.",
     "entity.preset_icon_gap.helper": "Standard: 4 px.",
-    "entity.preset_icon_color.helper": "Eidel loosse fir d’Faarf vum Evenementtyp ze benotzen."
+    "entity.preset_icon_color.helper": "Eidel loosse fir d’Faarf vum Evenementtyp ze benotzen.",
+    "entity.event_icon_rules": "Symbolreegelen nom Evenementtitel",
+    "entity.event_icon_rules.helper": "YAML-Lëscht: pattern (regulären Ausdrock), icon an optional color / flags. Den éischten Treffer gëllt, standardméisseg ouni Grouss- a Klengschreiwung. Geet ouni Profil."
   },
   "uk": {
     "entity.event_preset": "Тип подій",
@@ -204,7 +214,9 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icon_alignment.option.bottom.label": "Знизу",
     "entity.preset_icon_size.helper": "Типово: 20 px.",
     "entity.preset_icon_gap.helper": "Типово: 4 px.",
-    "entity.preset_icon_color.helper": "Залиште порожнім, щоб використовувати колір типу події."
+    "entity.preset_icon_color.helper": "Залиште порожнім, щоб використовувати колір типу події.",
+    "entity.event_icon_rules": "Правила значків за назвою події",
+    "entity.event_icon_rules.helper": "Список YAML: pattern (регулярний вираз), icon та необов’язкові color / flags. Перше збігання має пріоритет, типово без урахування регістру. Працює без профілю."
   },
   "pt": {
     "entity.event_preset": "Tipo de eventos",
@@ -239,7 +251,9 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icon_alignment.option.bottom.label": "Fundo",
     "entity.preset_icon_size.helper": "Predefinição: 20 px.",
     "entity.preset_icon_gap.helper": "Predefinição: 4 px.",
-    "entity.preset_icon_color.helper": "Deixe vazio para usar a cor do tipo de evento."
+    "entity.preset_icon_color.helper": "Deixe vazio para usar a cor do tipo de evento.",
+    "entity.event_icon_rules": "Regras de ícones por título",
+    "entity.event_icon_rules.helper": "Lista YAML: pattern (expressão regular), icon e color / flags opcionais. A primeira regra correspondente é aplicada, sem distinção de maiúsculas por predefinição. Funciona sem perfil."
   },
   "it": {
     "entity.event_preset": "Profilo eventi",
@@ -274,7 +288,9 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icon_alignment.option.bottom.label": "In basso",
     "entity.preset_icon_size.helper": "Predefinito: 20 px.",
     "entity.preset_icon_gap.helper": "Predefinito: 4 px.",
-    "entity.preset_icon_color.helper": "Lasciare vuoto per usare il colore del tipo di evento."
+    "entity.preset_icon_color.helper": "Lasciare vuoto per usare il colore del tipo di evento.",
+    "entity.event_icon_rules": "Regole icone per titolo",
+    "entity.event_icon_rules.helper": "Elenco YAML: pattern (espressione regolare), icon e color / flags facoltativi. Vale la prima corrispondenza, senza distinzione tra maiuscole e minuscole per impostazione predefinita. Funziona senza profilo."
   },
   "es": {
     "entity.event_preset": "Perfil de eventos",
@@ -309,6 +325,8 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icon_alignment.option.bottom.label": "Abajo",
     "entity.preset_icon_size.helper": "Predeterminado: 20 px.",
     "entity.preset_icon_gap.helper": "Predeterminado: 4 px.",
-    "entity.preset_icon_color.helper": "Déjalo vacío para usar el color del tipo de evento."
+    "entity.preset_icon_color.helper": "Déjalo vacío para usar el color del tipo de evento.",
+    "entity.event_icon_rules": "Reglas de iconos por título",
+    "entity.event_icon_rules.helper": "Lista YAML: pattern (expresión regular), icon y color / flags opcionales. Se aplica la primera coincidencia, sin distinguir mayúsculas por defecto. Funciona sin perfil."
   }
 };

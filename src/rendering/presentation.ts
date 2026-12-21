@@ -10,6 +10,7 @@ import * as AccentText from './accent-text';
 import type { EventContentParts } from './leaves';
 import * as TextScale from './text-scale';
 import * as Constants from '../config/constants';
+import { matchEventIconRule } from '../config/event-icon-rules';
 import * as Types from '../config/types';
 import * as ViewConfig from '../config/view';
 import * as EventActions from '../interaction/event-actions';
@@ -490,7 +491,10 @@ export function buildEventPresentation(
     : null;
   const presetColor = preset && settings?.preset_colors !== false ? preset.color : undefined;
   const displayTitle = preset && settings?.preset_translate !== false ? preset.label : undefined;
-  const displayIcon = preset && settings?.preset_icons !== false ? preset.icon : undefined;
+  const iconRule = !event._privateTitle && !event._isEmptyDay
+    ? matchEventIconRule(settings?.event_icon_rules, event.summary ?? '')
+    : undefined;
+  const displayIcon = iconRule?.icon ?? (preset && settings?.preset_icons !== false ? preset.icon : undefined);
   const entityAccentColor =
     presetColor || mergedAccent ||
     EventUtils.getEntityAccentColorWithOpacity(
@@ -678,8 +682,14 @@ export function buildEventPresentation(
 
   const contentParts: EventContentParts = {
     ...(displayTitle !== undefined ? { displayTitle } : {}),
-    ...(displayIcon !== undefined && preset
-      ? { displayIcon, displayIconAppearance: presetIconAppearance(settings, preset.color) }
+    ...(displayIcon !== undefined
+      ? {
+          displayIcon,
+          displayIconAppearance: {
+            ...presetIconAppearance(settings, preset?.color ?? entityAccentColor),
+            ...(iconRule?.color ? { color: iconRule.color } : {}),
+          },
+        }
       : {}),
     eventTime,
     eventTimeEnd: FormatUtils.droppableTimeEnd(eventTimeParts),
