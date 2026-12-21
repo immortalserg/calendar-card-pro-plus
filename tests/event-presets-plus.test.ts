@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { matchEventIconRule, normalizeEventIconRules } from '../src/config/event-icon-rules';
+import { normalizeEntities } from '../src/config/config';
+import { buildEventPresentation } from '../src/rendering/presentation';
+import { buildConfig } from './fixtures';
 import { matchPreset } from '../src/rendering/event-presets';
 import { presetIconAppearance } from '../src/rendering/preset-icon';
 import { renderPresetTitle } from '../src/rendering/leaves';
@@ -49,5 +53,74 @@ describe('Plus preset icon appearance', () => {
       preset_icon_alignment: 'bottom',
     }, '#1565C0')).toEqual({ size: 20, gap: 64, alignment: 'text-bottom', color: '#1565C0' });
     expect(renderPresetTitle('Paper')).toBe('Paper');
+  });
+});
+
+describe('Plus regular expression icon rules', () => {
+  const rules = [
+    { pattern: 'дантист|стоматолог|dentiste', icon: 'mdi:tooth-outline', color: '#009688' },
+    { pattern: 'врач|доктор|médecin', icon: 'mdi:doctor' },
+    { pattern: 'гимнастик|gymnastique', icon: 'mdi:gymnastics' },
+    { pattern: 'спорт|sport', icon: 'mdi:run' },
+  ];
+
+  it('matches case-insensitively and uses the first rule', () => {
+    expect(matchEventIconRule(rules, 'ДАНТИСТ 10:30')?.icon).toBe('mdi:tooth-outline');
+    expect(matchEventIconRule(rules, 'Спорт: гимнастика')?.icon).toBe('mdi:gymnastics');
+    expect(matchEventIconRule(rules, 'Врач')?.icon).toBe('mdi:doctor');
+    expect(matchEventIconRule(rules, 'Тренировка — спорт')?.icon).toBe('mdi:run');
+    expect(matchEventIconRule(rules, 'Shopping')).toBeUndefined();
+  });
+
+  it('normalizes YAML and safely skips invalid patterns, flags and entries', () => {
+    const valid = normalizeEventIconRules([
+      { pattern: '[', icon: 'mdi:alert' },
+      { pattern: 'foo', icon: 'mdi:alert', flags: 'g' },
+      { pattern: 'foo', icon: '' },
+      null,
+      { pattern: '^Sport$', icon: 'mdi:run', flags: 'u' },
+      ...rules,
+    ]);
+    expect(valid).toHaveLength(5);
+    expect(matchEventIconRule(valid, 'Sport')?.icon).toBe('mdi:run');
+    expect(matchEventIconRule([{ pattern: '[', icon: 'mdi:alert' }], 'x')).toBeUndefined();
+    expect(normalizeEntities([{ entity: 'calendar.family', event_icon_rules: rules }])[0].event_icon_rules).toEqual(rules);
+  });
+
+  it('chooses a title rule without a preset and preserves private titles', () => {
+    const settings = { entity: 'calendar.family', event_icon_rules: rules, preset_icon_size: 27 };
+    const config = buildConfig({ entities: [settings] });
+    const event = {
+      summary: 'Дантист',
+      start: { date: '2026-12-21' },
+      end: { date: '2026-12-22' },
+      _entityId: settings.entity,
+      _matchedConfig: settings,
+    };
+    const parts = buildEventPresentation(event, config, 'ru').contentParts;
+    expect(parts.displayIcon).toBe('mdi:tooth-outline');
+    expect(parts.displayIconAppearance).toMatchObject({ size: 27, color: '#009688' });
+    expect(buildEventPresentation({ ...event, _privateTitle: true }, config, 'ru').contentParts.displayIcon).toBeUndefined();
+  });
+
+  it('gives custom rules priority without changing the preset translation', () => {
+    const settings = {
+      entity: 'calendar.waste',
+      event_preset: 'waste_lu',
+      event_icon_rules: [{ pattern: 'Papier', icon: 'mdi:book-open', color: '#ff9800' }],
+      preset_icons: true,
+    };
+    const config = buildConfig({ entities: [settings] });
+    const event = {
+      summary: 'Papier/Carton',
+      start: { date: '2026-12-21' },
+      end: { date: '2026-12-22' },
+      _entityId: settings.entity,
+      _matchedConfig: settings,
+    };
+    const parts = buildEventPresentation(event, config, 'ru').contentParts;
+    expect(parts.displayIcon).toBe('mdi:book-open');
+    expect(parts.displayTitle).toBe('Бумага и картон');
+    expect(parts.displayIconAppearance?.color).toBe('#ff9800');
   });
 });

@@ -49,3 +49,27 @@ These optional settings belong to each calendar's entry under `entities`:
 ```
 
 Size defaults to 20 px (1–128); gap defaults to 4 px (0–64). Alignment is `top`, `middle` or `bottom`. Omit the color to use the matched event type's color; a CSS color or theme variable overrides it without changing the event accent. All four settings are also available on the calendar's visual editor page. Preset icons remain independently switchable.
+
+### Icons by event title (regular expressions)
+
+Add rules to any calendar, including ones without an event preset. Open that calendar's visual editor under Name & Look → Icon rules (event title), or write the list in YAML:
+
+```yaml
+- entity: calendar.semia
+  preset_icon_size: 24
+  event_icon_rules:
+    - pattern: 'дантист|стоматолог|dentiste|zahnarzt'
+      icon: mdi:tooth-outline
+      color: '#009688'
+    - pattern: 'врач|доктор|médecin|arzt'
+      icon: mdi:doctor
+      color: '#e53935'
+    - pattern: 'гимнастик|gymnastique|gymnastik'
+      icon: mdi:gymnastics
+      color: '#ab47bc'
+    - pattern: 'спорт|sport|тренировк'
+      icon: mdi:run
+      color: '#43a047'
+```
+
+The first matching regular expression wins. Matching ignores case by default (flags `iu`); optionally use `flags: 'u'` for case-sensitive Unicode matching. Supported flags: i, m, s, u. Invalid rules are skipped, not fatal. The optional color overrides the calendar's icon color for that rule only. Custom rules override preset icons and work even if preset icons are switched off. Preset colors and translations are otherwise unchanged. The existing icon size, gap and alignment settings also apply to these icons. Private events and empty-day placeholders never receive a matching icon.

@@ -3,6 +3,7 @@
  */
 
 import * as Constants from './constants';
+import { normalizeEventIconRules } from './event-icon-rules';
 import { toMinuteStep } from './minute-step';
 import { simpleAgenda, todayTomorrowGrid } from './starter-recipes';
 import { NO_TODOS, type TodoSetup, resolveTodoSetup } from './todo-config';
@@ -1743,6 +1744,7 @@ export function normalizeEntities(
           event_preset: item.event_preset,
           preset_colors: item.preset_colors,
           preset_icons: item.preset_icons,
+          event_icon_rules: normalizeEventIconRules(item.event_icon_rules),
           preset_icon_size: toValidNumber(item.preset_icon_size, 1),
           preset_icon_gap: toValidNumber(item.preset_icon_gap, 0),
           preset_icon_alignment: item.preset_icon_alignment,
