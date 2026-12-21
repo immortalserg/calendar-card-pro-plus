@@ -1505,7 +1505,7 @@ function bannerTitle(
 ): TemplateResult | string {
   const title = event._privateTitle
     ? html`${PrivateLock.renderRowLock()}${event.summary ?? ''}`
-    : (Leaves.renderPresetTitle(parts.displayTitle ?? event.summary ?? '', parts.displayIcon) ?? '');
+    : (Leaves.renderPresetTitle(parts.displayTitle ?? event.summary ?? '', parts.displayIcon, parts.displayIconAppearance) ?? '');
   if (label === nothing) return Leaves.withHiddenLabelNames(parts.hiddenLabelNames, title);
   if (separateLabel) {
     return html`<span class="month-bar-title" dir=${direction ?? nothing}>${title}</span>`;

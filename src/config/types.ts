@@ -1039,6 +1039,12 @@ export interface EntityConfig {
   event_preset?: string;
   preset_colors?: boolean;
   preset_icons?: boolean;
+  /** Preset event icon size and space after it, in pixels. */
+  preset_icon_size?: number;
+  preset_icon_gap?: number;
+  preset_icon_alignment?: 'top' | 'middle' | 'bottom';
+  /** Optional CSS color override; otherwise the recognized event's color. */
+  preset_icon_color?: string;
   preset_translate?: boolean;
   /**
    * The calendar's name wherever the card itself names it: the legend, the event popover,

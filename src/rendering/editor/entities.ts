@@ -34,7 +34,7 @@ import { ENTITY_ICON_SENTINEL, entityIcon, isEntityIconSentinel } from '../../ut
 import * as Helpers from '../../utils/helpers';
 import { firstPersonEntityId, isPersonEntityId, personPicture } from '../../utils/person-pictures';
 
-const NUMERIC_KEYS: ReadonlySet<string> = new Set(['compact_events_to_show', 'text_scale']);
+const NUMERIC_KEYS: ReadonlySet<string> = new Set(['compact_events_to_show', 'text_scale', 'preset_icon_size', 'preset_icon_gap']);
 
 /**
  * One option that belongs to the calendar rather than to one block of it, in the four terms

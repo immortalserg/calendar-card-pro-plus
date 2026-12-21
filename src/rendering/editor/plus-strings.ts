@@ -19,7 +19,17 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_icons.option.hide.label": "Off",
     "entity.preset_translate.option.inherit.label": "Default (enabled)",
     "entity.preset_translate.option.show.label": "On",
-    "entity.preset_translate.option.hide.label": "Off"
+    "entity.preset_translate.option.hide.label": "Off",
+    "entity.preset_icon_size": "Event icon size (px)",
+    "entity.preset_icon_gap": "Space after icon (px)",
+    "entity.preset_icon_alignment": "Event icon alignment",
+    "entity.preset_icon_color": "Custom event icon color",
+    "entity.preset_icon_alignment.option.middle.label": "Middle",
+    "entity.preset_icon_alignment.option.top.label": "Top",
+    "entity.preset_icon_alignment.option.bottom.label": "Bottom",
+    "entity.preset_icon_size.helper": "Default: 20 px.",
+    "entity.preset_icon_gap.helper": "Default: 4 px.",
+    "entity.preset_icon_color.helper": "Leave empty to use the event type's color."
   },
   "ru": {
     "entity.event_preset": "Тип событий",
@@ -44,7 +54,17 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_translate.option.hide.label": "Выключено",
     "show_single_allday_time": "Показывать надпись «Весь день»",
     "month.show_single_allday_time": "Показывать надпись «Весь день»",
-    "show_multiday_allday_time": "Показывать время многодневных событий"
+    "show_multiday_allday_time": "Показывать время многодневных событий",
+    "entity.preset_icon_size": "Размер значка события (px)",
+    "entity.preset_icon_gap": "Отступ после значка (px)",
+    "entity.preset_icon_alignment": "Выравнивание значка события",
+    "entity.preset_icon_color": "Свой цвет значка события",
+    "entity.preset_icon_alignment.option.middle.label": "По центру",
+    "entity.preset_icon_alignment.option.top.label": "Сверху",
+    "entity.preset_icon_alignment.option.bottom.label": "Снизу",
+    "entity.preset_icon_size.helper": "По умолчанию: 20 px.",
+    "entity.preset_icon_gap.helper": "По умолчанию: 4 px.",
+    "entity.preset_icon_color.helper": "Оставьте пустым, чтобы использовать цвет типа события."
   },
   "fr": {
     "entity.event_preset": "Type d’événements",
@@ -69,7 +89,17 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_translate.option.hide.label": "Désactivé",
     "show_single_allday_time": "Afficher la mention « Toute la journée »",
     "month.show_single_allday_time": "Afficher la mention « Toute la journée »",
-    "show_multiday_allday_time": "Afficher la durée des événements sur plusieurs jours"
+    "show_multiday_allday_time": "Afficher la durée des événements sur plusieurs jours",
+    "entity.preset_icon_size": "Taille de l’icône (px)",
+    "entity.preset_icon_gap": "Espacement après l’icône (px)",
+    "entity.preset_icon_alignment": "Alignement de l’icône",
+    "entity.preset_icon_color": "Couleur personnalisée de l’icône",
+    "entity.preset_icon_alignment.option.middle.label": "Milieu",
+    "entity.preset_icon_alignment.option.top.label": "Haut",
+    "entity.preset_icon_alignment.option.bottom.label": "Bas",
+    "entity.preset_icon_size.helper": "Par défaut : 20 px.",
+    "entity.preset_icon_gap.helper": "Par défaut : 4 px.",
+    "entity.preset_icon_color.helper": "Laisser vide pour utiliser la couleur du type d’événement."
   },
   "de": {
     "entity.event_preset": "Ereignisprofil",
@@ -94,7 +124,17 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_translate.option.hide.label": "Aus",
     "show_single_allday_time": "Hinweis „Ganztägig“ anzeigen",
     "month.show_single_allday_time": "Hinweis „Ganztägig“ anzeigen",
-    "show_multiday_allday_time": "Zeit für mehrtägige Ganztagstermine anzeigen"
+    "show_multiday_allday_time": "Zeit für mehrtägige Ganztagstermine anzeigen",
+    "entity.preset_icon_size": "Ereignissymbolgröße (px)",
+    "entity.preset_icon_gap": "Abstand nach dem Symbol (px)",
+    "entity.preset_icon_alignment": "Ausrichtung des Ereignissymbols",
+    "entity.preset_icon_color": "Eigene Ereignissymbolfarbe",
+    "entity.preset_icon_alignment.option.middle.label": "Mitte",
+    "entity.preset_icon_alignment.option.top.label": "Oben",
+    "entity.preset_icon_alignment.option.bottom.label": "Unten",
+    "entity.preset_icon_size.helper": "Standard: 20 px.",
+    "entity.preset_icon_gap.helper": "Standard: 4 px.",
+    "entity.preset_icon_color.helper": "Leer lassen, um die Farbe des Ereignistyps zu verwenden."
   },
   "lb": {
     "entity.event_preset": "Evenementprofil",
@@ -119,7 +159,17 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_translate.option.hide.label": "Aus",
     "show_single_allday_time": "„De ganzen Dag“ weisen",
     "month.show_single_allday_time": "„De ganzen Dag“ weisen",
-    "show_multiday_allday_time": "Zäit fir méideeglech Evenementer weisen"
+    "show_multiday_allday_time": "Zäit fir méideeglech Evenementer weisen",
+    "entity.preset_icon_size": "Gréisst vum Evenementsymbol (px)",
+    "entity.preset_icon_gap": "Ofstand nom Symbol (px)",
+    "entity.preset_icon_alignment": "Ausrichtung vum Evenementsymbol",
+    "entity.preset_icon_color": "Eegen Evenementsymbolfaarf",
+    "entity.preset_icon_alignment.option.middle.label": "Mëtt",
+    "entity.preset_icon_alignment.option.top.label": "Uewen",
+    "entity.preset_icon_alignment.option.bottom.label": "Ënnen",
+    "entity.preset_icon_size.helper": "Standard: 20 px.",
+    "entity.preset_icon_gap.helper": "Standard: 4 px.",
+    "entity.preset_icon_color.helper": "Eidel loosse fir d’Faarf vum Evenementtyp ze benotzen."
   },
   "uk": {
     "entity.event_preset": "Тип подій",
@@ -144,7 +194,17 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_translate.option.hide.label": "Вимкнено",
     "show_single_allday_time": "Показувати напис «Увесь день»",
     "month.show_single_allday_time": "Показувати напис «Увесь день»",
-    "show_multiday_allday_time": "Показувати час багатоденних подій"
+    "show_multiday_allday_time": "Показувати час багатоденних подій",
+    "entity.preset_icon_size": "Розмір значка події (px)",
+    "entity.preset_icon_gap": "Відступ після значка (px)",
+    "entity.preset_icon_alignment": "Вирівнювання значка події",
+    "entity.preset_icon_color": "Власний колір значка події",
+    "entity.preset_icon_alignment.option.middle.label": "По центру",
+    "entity.preset_icon_alignment.option.top.label": "Зверху",
+    "entity.preset_icon_alignment.option.bottom.label": "Знизу",
+    "entity.preset_icon_size.helper": "Типово: 20 px.",
+    "entity.preset_icon_gap.helper": "Типово: 4 px.",
+    "entity.preset_icon_color.helper": "Залиште порожнім, щоб використовувати колір типу події."
   },
   "pt": {
     "entity.event_preset": "Tipo de eventos",
@@ -169,7 +229,17 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_translate.option.hide.label": "Desativado",
     "show_single_allday_time": "Mostrar «Todo o dia»",
     "month.show_single_allday_time": "Mostrar «Todo o dia»",
-    "show_multiday_allday_time": "Mostrar duração dos eventos de vários dias"
+    "show_multiday_allday_time": "Mostrar duração dos eventos de vários dias",
+    "entity.preset_icon_size": "Tamanho do ícone (px)",
+    "entity.preset_icon_gap": "Espaço após o ícone (px)",
+    "entity.preset_icon_alignment": "Alinhamento do ícone",
+    "entity.preset_icon_color": "Cor personalizada do ícone",
+    "entity.preset_icon_alignment.option.middle.label": "Centro",
+    "entity.preset_icon_alignment.option.top.label": "Topo",
+    "entity.preset_icon_alignment.option.bottom.label": "Fundo",
+    "entity.preset_icon_size.helper": "Predefinição: 20 px.",
+    "entity.preset_icon_gap.helper": "Predefinição: 4 px.",
+    "entity.preset_icon_color.helper": "Deixe vazio para usar a cor do tipo de evento."
   },
   "it": {
     "entity.event_preset": "Profilo eventi",
@@ -194,7 +264,17 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_translate.option.hide.label": "Disattivo",
     "show_single_allday_time": "Mostra «Tutto il giorno»",
     "month.show_single_allday_time": "Mostra «Tutto il giorno»",
-    "show_multiday_allday_time": "Mostra durata degli eventi di più giorni"
+    "show_multiday_allday_time": "Mostra durata degli eventi di più giorni",
+    "entity.preset_icon_size": "Dimensione dell’icona (px)",
+    "entity.preset_icon_gap": "Spazio dopo l’icona (px)",
+    "entity.preset_icon_alignment": "Allineamento dell’icona",
+    "entity.preset_icon_color": "Colore personalizzato dell’icona",
+    "entity.preset_icon_alignment.option.middle.label": "Centro",
+    "entity.preset_icon_alignment.option.top.label": "In alto",
+    "entity.preset_icon_alignment.option.bottom.label": "In basso",
+    "entity.preset_icon_size.helper": "Predefinito: 20 px.",
+    "entity.preset_icon_gap.helper": "Predefinito: 4 px.",
+    "entity.preset_icon_color.helper": "Lasciare vuoto per usare il colore del tipo di evento."
   },
   "es": {
     "entity.event_preset": "Perfil de eventos",
@@ -219,6 +299,16 @@ export const PLUS_STRINGS: Record<string, Record<string, string>> = {
     "entity.preset_translate.option.hide.label": "Desactivado",
     "show_single_allday_time": "Mostrar «Todo el día»",
     "month.show_single_allday_time": "Mostrar «Todo el día»",
-    "show_multiday_allday_time": "Mostrar duración de eventos de varios días"
+    "show_multiday_allday_time": "Mostrar duración de eventos de varios días",
+    "entity.preset_icon_size": "Tamaño del icono (px)",
+    "entity.preset_icon_gap": "Espacio después del icono (px)",
+    "entity.preset_icon_alignment": "Alineación del icono",
+    "entity.preset_icon_color": "Color personalizado del icono",
+    "entity.preset_icon_alignment.option.middle.label": "Centro",
+    "entity.preset_icon_alignment.option.top.label": "Arriba",
+    "entity.preset_icon_alignment.option.bottom.label": "Abajo",
+    "entity.preset_icon_size.helper": "Predeterminado: 20 px.",
+    "entity.preset_icon_gap.helper": "Predeterminado: 4 px.",
+    "entity.preset_icon_color.helper": "Déjalo vacío para usar el color del tipo de evento."
   }
 };

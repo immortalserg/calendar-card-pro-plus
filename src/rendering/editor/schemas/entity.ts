@@ -16,6 +16,7 @@ export const ENTITY_TRISTATE_VALUES: Readonly<Record<string, ReadonlyArray<strin
   event_preset: ["none","waste_lu","holidays_lu","holidays_fr","holidays_de","holidays_ru","birthdays"],
   preset_colors: [INHERIT, 'show', 'hide'],
   preset_icons: [INHERIT, 'show', 'hide'],
+  preset_icon_alignment: ['middle', 'top', 'bottom'],
   preset_translate: [INHERIT, 'show', 'hide'],
   show_time: [INHERIT, 'show', 'hide'],
   show_location: [INHERIT, 'show', 'hide'],
@@ -58,6 +59,7 @@ export const ENTITY_TRISTATE_STORED: Readonly<
   event_preset: { none: undefined, waste_lu: 'waste_lu', holidays_lu: 'holidays_lu', holidays_fr: 'holidays_fr', holidays_de: 'holidays_de', holidays_ru: 'holidays_ru', birthdays: 'birthdays' },
   preset_colors: { [INHERIT]: undefined, show: true, hide: false },
   preset_icons: { [INHERIT]: undefined, show: true, hide: false },
+  preset_icon_alignment: { middle: undefined, top: 'top', bottom: 'bottom' },
   preset_translate: { [INHERIT]: undefined, show: true, hide: false },
   show_time: { [INHERIT]: undefined, show: true, hide: false },
   show_location: { [INHERIT]: undefined, show: true, hide: false },
@@ -112,6 +114,7 @@ export const ENTITY_TRISTATE_STORED: Readonly<
  */
 export const ENTITY_TRISTATE_DEFAULT: Readonly<Record<string, string>> = {
   event_preset: 'none',
+  preset_icon_alignment: 'middle',
   filter_field: 'title',
   replace_field: 'title',
   year_field: 'description',
@@ -449,6 +452,10 @@ export function buildEntitySchema(ctx: SchemaCtx): HaFormSchema[] {
     choice(ctx.language, 'event_preset'),
     choice(ctx.language, 'preset_colors'),
     choice(ctx.language, 'preset_icons'),
+    { name: 'preset_icon_size', selector: { number: { min: 1, max: 128, mode: 'box' } } },
+    { name: 'preset_icon_gap', selector: { number: { min: 0, max: 64, mode: 'box' } } },
+    choice(ctx.language, 'preset_icon_alignment'),
+    color('preset_icon_color'),
     choice(ctx.language, 'preset_translate'),
     // Beside `name` because both belong to the calendar rather than to this block, and both
     // are about the calendar filter's entry for it: what it says, and whether there is one.

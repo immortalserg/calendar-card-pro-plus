@@ -5,6 +5,7 @@
  */
 
 import { matchPreset } from './event-presets';
+import { presetIconAppearance } from './preset-icon';
 import * as AccentText from './accent-text';
 import type { EventContentParts } from './leaves';
 import * as TextScale from './text-scale';
@@ -677,7 +678,9 @@ export function buildEventPresentation(
 
   const contentParts: EventContentParts = {
     ...(displayTitle !== undefined ? { displayTitle } : {}),
-    ...(displayIcon !== undefined ? { displayIcon } : {}),
+    ...(displayIcon !== undefined && preset
+      ? { displayIcon, displayIconAppearance: presetIconAppearance(settings, preset.color) }
+      : {}),
     eventTime,
     eventTimeEnd: FormatUtils.droppableTimeEnd(eventTimeParts),
     eventTimeDuration: FormatUtils.durationSuffix(eventTimeParts),

@@ -62,4 +62,4 @@ jobs:
             echo "Release $tag already exists; bump the version for another release."
             exit 0
           fi
-          gh release create "$tag" dist/*.js --target "$GITHUB_SHA" --title "Calendar Card Pro Plus $version" --notes "Adds localized editor controls and navigation for Russian, French, Ukrainian, Portuguese and Luxembourgish. Russian covers most settings; longer help texts and less common settings retain English fallback."
+          gh release create "$tag" dist/*.js --target "$GITHUB_SHA" --title "Calendar Card Pro Plus $version" --notes "Adds per-calendar preset icon size, spacing, vertical alignment and custom color. Default icon size is 20 px; all new editor controls are localized in nine languages."
