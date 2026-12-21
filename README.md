@@ -33,3 +33,19 @@ Per-calendar presets: `waste_lu`, `holidays_lu`, `holidays_fr`, `holidays_de`, `
 The existing single-day and multi-day all-day time switches hide those time rows; disable the all-day badge too if no all-day label is wanted. Timed event times remain visible.
 
 Luxembourgish card and to-do strings are added. The new editor controls are localized in the nine languages. Russian, French, Ukrainian, Portuguese and Luxembourgish editor dictionaries cover common settings and navigation; Russian additionally covers most advanced setting labels. Untranslated keys and extended help use English fallback.
+
+### Preset icon appearance
+
+These optional settings belong to each calendar's entry under `entities`:
+
+```yaml
+- entity: calendar.waste_collection_schedule_luxembourg
+  event_preset: waste_lu
+  preset_icons: true
+  preset_icon_size: 24
+  preset_icon_gap: 6
+  preset_icon_alignment: middle
+  preset_icon_color: '#ff9800'
+```
+
+Size defaults to 20 px (1–128); gap defaults to 4 px (0–64). Alignment is `top`, `middle` or `bottom`. Omit the color to use the matched event type's color; a CSS color or theme variable overrides it without changing the event accent. All four settings are also available on the calendar's visual editor page. Preset icons remain independently switchable.

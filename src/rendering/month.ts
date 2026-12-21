@@ -1179,7 +1179,7 @@ function renderLine(
         class="month-line-title"
         dir=${presentation.titleDir ?? nothing}
         style=${titleColor ? styleMap(titleColor) : nothing}
-        >${Leaves.renderPresetTitle(presentation.contentParts.displayTitle ?? event.summary ?? '', presentation.contentParts.displayIcon)}</span
+        >${Leaves.renderPresetTitle(presentation.contentParts.displayTitle ?? event.summary ?? '', presentation.contentParts.displayIcon, presentation.contentParts.displayIconAppearance)}</span
       >
       ${time === null ? nothing : html`<span class="month-line-time">${time}</span>`}
     </div>

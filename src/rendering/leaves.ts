@@ -10,6 +10,7 @@ import { classMap } from 'lit/directives/class-map.js';
 import { styleMap } from 'lit/directives/style-map.js';
 
 import { renderPicture } from './picture';
+import type { PresetIconAppearance } from './preset-icon';
 import * as PrivateLock from './private-lock';
 import * as Config from '../config/config';
 import * as Types from '../config/types';
@@ -1123,7 +1124,7 @@ function renderEventTitle(
     : nothing;
 
   // prettier-ignore
-  const decoratedTitle = renderPresetTitle(titleText, decoration?.displayIcon);
+  const decoratedTitle = renderPresetTitle(titleText, decoration?.displayIcon, decoration?.displayIconAppearance);
   const titleContent = titlePill
     ? html`<span
         class=${pillClass}
@@ -1394,13 +1395,29 @@ export function eventWeatherContent(
 /**
  * Locals that `renderEventContent` needs but must not recompute.
  */
-export function renderPresetTitle(title: string | TemplateResult | undefined, icon?: string) {
-  return icon ? html`<ha-icon icon=${icon} style="--mdc-icon-size: 1em; margin-inline-end: 4px; vertical-align: middle; color: var(--calendar-card-event-accent-bar-color, currentColor)" aria-hidden="true"></ha-icon>${title}` : title;
+export function renderPresetTitle(
+  title: string | TemplateResult | undefined,
+  icon?: string,
+  appearance?: PresetIconAppearance,
+) {
+  if (!icon) return title;
+  const size = `${appearance?.size ?? 20}px`;
+  const style = {
+    '--mdc-icon-size': size,
+    width: size,
+    height: size,
+    'margin-inline-end': `${appearance?.gap ?? 4}px`,
+    'vertical-align': appearance?.alignment ?? 'middle',
+    color: appearance?.color ?? 'var(--calendar-card-event-accent-bar-color, currentColor)',
+    display: 'inline-block',
+  };
+  return html`<ha-icon class="preset-event-icon" icon=${icon} style=${styleMap(style)} aria-hidden="true"></ha-icon>${title}`;
 }
 
 export interface EventContentParts {
   displayTitle?: string;
   displayIcon?: string;
+  displayIconAppearance?: PresetIconAppearance;
   eventTime: string;
 
   /**
