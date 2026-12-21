@@ -35,15 +35,20 @@ import enGBEditor from './en-GB.json';
 import esEditor from './es.json';
 import etEditor from './et.json';
 import euEditor from './eu.json';
+import frEditor from './fr.json';
 import itEditor from './it.json';
 import jaEditor from './ja.json';
 import koEditor from './ko.json';
+import lbEditor from './lb.json';
 import ltEditor from './lt.json';
 import lvEditor from './lv.json';
 import nbEditor from './nb.json';
 import plEditor from './pl.json';
+import ptEditor from './pt.json';
+import ruEditor from './ru.json';
 import skEditor from './sk.json';
 import svEditor from './sv.json';
+import ukEditor from './uk.json';
 
 /**
  * Editor strings by language code.
@@ -68,4 +73,9 @@ export const EDITOR_LANGUAGE_STRINGS: Readonly<Record<string, Readonly<Record<st
   sv: svEditor,
   nb: nbEditor,
   it: itEditor,
+  fr: frEditor,
+  lb: lbEditor,
+  pt: ptEditor,
+  ru: ruEditor,
+  uk: ukEditor,
 };

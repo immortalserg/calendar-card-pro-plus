@@ -23,16 +23,21 @@ export const EDITOR_LANGUAGE_FILES: ReadonlyArray<string> = [
   'de',
   'es',
   'et',
+  'fr',
   'eu',
   'it',
   'ja',
   'ko',
+  'lb',
   'lt',
   'lv',
   'nb',
   'pl',
+  'pt',
+  'ru',
   'sk',
   'sv',
+  'uk',
 ];
 
 /**

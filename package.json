@@ -1,6 +1,6 @@
 {
   "name": "calendar-card-pro-plus",
-  "version": "7.1.1",
+  "version": "7.1.2",
   "description": "Custom Home Assistant calendar card",
   "main": "dist/calendar-card-pro-plus.js",
   "scripts": {
